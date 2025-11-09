@@ -1,0 +1,11 @@
+• To get this React/Tetris project running locally:
+
+  - Node + npm: Install a current LTS Node.js (≥18.x) so you get modern npm. Verify with node -v and npm -v.
+  - Install deps: In the repo root run npm install. This pulls down React, Vite, Tailwind, lucide icons, etc., based
+    on package.json.
+  - Dev server: Start the hot-reloading app via npm run dev. Vite prints a localhost URL (default http://
+    localhost:5173). Open it in your browser to play.
+  - Production build: When you need an optimized build, run npm run build (TypeScript check + Vite bundling). Preview
+    the build output with npm run preview.
+  - Tailwind styles: Tailwind is already wired through tailwind.config.cjs and src/styles/global.css. No extra config
+    needed—just ensure the dev server is running so PostCSS processes styles.

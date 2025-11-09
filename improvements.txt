@@ -1,0 +1,19 @@
+ - The current layout is small and works, but you can modernize it with feature-first slices to scale. Keep src/app for
+    app shell/providers and src/features/tetris for everything game-related, but add cross-cutting folders (components,
+    hooks, lib, state, styles) at src/ so future features have a predictable home.
+  - Within features/tetris, split UI from engine logic. A common pattern is features/tetris/components (pure
+    presentational UI), features/tetris/modules or logic (engine, reducers, helpers), and features/tetris/api if you
+    ever load remote leaderboards. This keeps hooks such as useTetrisEngine out of the components tree and clarifies
+    dependencies.
+  - Introduce typed state-management boundaries rather than exporting the entire engine hook. e.g., Create a features/
+    tetris/state/TetrisProvider that exposes a context, so UI modules subscribe to only the state slices they need. This
+    matches modern React “provider + hooks” architecture and reduces re-renders.
+  - Consider colocating styles per component (CSS modules or Tailwind @layer files) instead of a single styles/
+    global.css. For bigger apps, you’d reserve global styles for base tokens and keep component-specific styling near
+    the component.
+  - Replace constants.ts dumping ground with domain-based modules. For example, features/tetris/domain/pieces.ts
+    (shapes, colors), features/tetris/domain/scoring.ts, etc. This clarifies ownership and makes importing intent
+    obvious.
+  - Add unit-test scaffolding (src/test or features/tetris/__tests__) so engine utilities (board merging, collision,
+    line clears) are verified independently. Modern setups often pair Vitest/Jest files right next to the module under
+    test (board.test.ts beside board.ts).
